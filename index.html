@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Dakota Freed's COP4813 web programming portfolio and class assignments.">
+    <meta name="description" content="Dakota Freed's COP4813 web programming portfolio and mobile-responsive class assignments.">
     <meta name="author" content="Dakota Freed">
     <title>Dakota Freed | COP4813 Portfolio</title>
     <link rel="stylesheet" href="styles.css">
@@ -15,8 +15,12 @@
         <p>COP4813 Web Systems Portfolio</p>
     </header>
 
-    <nav aria-label="Main menu">
-        <ul>
+    <nav aria-label="Main menu" id="main-nav">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+            <span class="menu-icon" aria-hidden="true">&#9776;</span>
+            <span class="menu-text">Menu</span>
+        </button>
+        <ul id="nav-menu" class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="assignments.html">My Assignments</a></li>
             <li><a href="assignment1.html">Assignment 1</a></li>
@@ -26,19 +30,34 @@
             <li><a href="json.html">Assignment 6 JSON</a></li>
             <li><a href="cards.html">Assignment 7 Drag &amp; Drop</a></li>
             <li><a href="animation.html">Assignment 9 Animation</a></li>
+            <li><a href="assignment10.html">Assignment 10 Mobile</a></li>
             <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
         </ul>
     </nav>
 
     <main>
+        <!-- Mobile Mode & Testing Switcher Banner -->
+        <aside class="mobile-mode-banner" aria-label="Mobile interface options">
+            <div class="mobile-mode-banner-content">
+                <div class="mobile-mode-banner-text">
+                    <strong>📱 Mobile-Ready Interface:</strong> Responsive layout active. Optimized for touchscreens, accessible tap targets, and zero layout shift.
+                </div>
+                <div class="mobile-mode-banner-actions">
+                    <a href="mobile.html" class="banner-btn">📱 Dedicated Mobile Page</a>
+                    <button type="button" id="btn-toggle-stylesheet" class="banner-btn" aria-pressed="false">🎨 Toggle Mobile CSS</button>
+                    <a href="assignment10.html" class="banner-btn">📊 Lighthouse Audit Report</a>
+                </div>
+            </div>
+        </aside>
+
         <section>
             <h2>Welcome</h2>
-            <img src="waving-hand.png" alt="A yellow hand waving hello" class="profile-image">
+            <img src="waving-hand.png" alt="A yellow hand waving hello" class="profile-image" width="120" height="120">
             <p>
                 This website is my portfolio for COP4813 Web Systems. I will use it to show my web programming assignments and the skills I learn during the semester.
             </p>
             <p>
-                I am learning how to build web pages with HTML and CSS. My goal is to create websites that are clear, useful, and easy for people to use.
+                I am learning how to build web pages with HTML and CSS. My goal is to create websites that are clear, useful, and easy for people to use on all devices, from desktop monitors to smartphones.
             </p>
         </section>
 
@@ -46,15 +65,18 @@
             <h2>What You Will Find Here</h2>
             <ul>
                 <li>Links to my COP4813 assignments</li>
-                <li>Examples of my HTML and CSS work</li>
+                <li>Examples of my HTML, CSS, and responsive JavaScript work</li>
+                <li>Mobile-friendly touch navigation and accessible controls</li>
                 <li>Helpful web development resources</li>
             </ul>
-            <p><a href="assignments.html">View my assignments</a></p>
+            <p><a href="assignments.html">View my assignments &rarr;</a></p>
         </section>
     </main>
 
     <footer>
         <p>Created by Dakota Freed for COP4813 Web Systems</p>
     </footer>
+
+    <script src="mobile.js"></script>
 </body>
 </html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Dedicated mobile version of Dakota Freed's COP4813 Web Systems portfolio.">
+    <meta name="author" content="Dakota Freed">
+    <title>Mobile Home | Dakota Freed COP4813</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="mobile-app-shell">
+        <!-- Mobile App Top Bar -->
+        <header class="mobile-app-header">
+            <div>
+                <h1>Dakota Freed</h1>
+                <small style="color: #93c5fd; font-size: 0.8rem;">COP4813 Mobile Interface</small>
+            </div>
+            <a href="index.html" class="banner-btn" style="padding: 5px 10px; font-size: 0.78rem;" title="Switch to standard responsive page">Desktop View</a>
+        </header>
+
+        <!-- Touch Navigation Menu -->
+        <nav aria-label="Mobile menu" id="main-nav">
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+                <span class="menu-icon" aria-hidden="true">&#9776;</span>
+                <span class="menu-text">Menu</span>
+            </button>
+            <ul id="nav-menu" class="nav-links">
+                <li><a href="index.html">Home (Responsive)</a></li>
+                <li><a href="mobile.html" class="active">Mobile Home (Option 2)</a></li>
+                <li><a href="assignments.html">My Assignments</a></li>
+                <li><a href="assignment1.html">Assignment 1</a></li>
+                <li><a href="form.html">Assignment 3 Form</a></li>
+                <li><a href="calculator.html">Assignment 4 Calculator</a></li>
+                <li><a href="spirograph.html">Assignment 5 Canvas</a></li>
+                <li><a href="json.html">Assignment 6 JSON</a></li>
+                <li><a href="cards.html">Assignment 7 Drag &amp; Drop</a></li>
+                <li><a href="animation.html">Assignment 9 Animation</a></li>
+                <li><a href="assignment10.html">Assignment 10 Mobile</a></li>
+                <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+            </ul>
+        </nav>
+
+        <main style="margin: 0; padding: 0; background: transparent; max-width: 100%;">
+            <!-- Profile Hero Card -->
+            <div class="mobile-hero-card">
+                <img src="waving-hand.png" alt="Yellow hand waving hello" class="mobile-hero-avatar" width="84" height="84">
+                <h2 style="font-size: 1.25rem; margin: 0 0 8px; border: none; padding: 0;">Welcome to My Mobile Portfolio</h2>
+                <p style="font-size: 0.9rem; color: #475569; margin: 0 0 12px; line-height: 1.5;">
+                    This dedicated mobile interface implements Option 2 of the assignment. It delivers the same menu choices, features, and content as the main page, ergonomically optimized for one-handed mobile touchscreens.
+                </p>
+                <div style="display: flex; gap: 8px; justify-content: center;">
+                    <a href="assignment10.html" class="banner-btn" style="flex: 1; justify-content: center;">📊 Audit Report</a>
+                    <a href="index.html" class="banner-btn" style="flex: 1; justify-content: center; background-color: #f1f5f9; color: #173f5f;">💻 Standard View</a>
+                </div>
+            </div>
+
+            <!-- Mobile Quick Launch Cards -->
+            <div style="padding: 0 16px 8px;">
+                <h3 style="font-size: 1rem; color: #173f5f; margin: 12px 0 8px; text-transform: uppercase; letter-spacing: 0.5px;">Portfolio Navigation Choices</h3>
+            </div>
+
+            <div class="mobile-cards-grid">
+                <a href="assignments.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">📁 All Course Assignments</div>
+                        <div class="mobile-nav-card-desc">Complete index of semester projects</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="assignment10.html" class="mobile-nav-card" style="border-left: 4px solid #059669;">
+                    <div>
+                        <div class="mobile-nav-card-title">📱 Assignment 10: Mobile Ready &amp; Audit</div>
+                        <div class="mobile-nav-card-desc">Google Lighthouse audit &amp; device simulator</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="animation.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">✨ Assignment 9: Canvas Animation</div>
+                        <div class="mobile-nav-card-desc">Interactive physics &amp; particle explosion</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="cards.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">🃏 Assignment 7: Drag &amp; Drop Cards</div>
+                        <div class="mobile-nav-card-desc">52-card deck &amp; discard pile mechanics</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="json.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">📊 Assignment 6: JSON Data Viewer</div>
+                        <div class="mobile-nav-card-desc">AJAX fetch &amp; responsive data tables</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="spirograph.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">🌀 Assignment 5: Canvas Spirograph</div>
+                        <div class="mobile-nav-card-desc">Mathematical trochoid curve renderer</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="calculator.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">📈 Assignment 4: Plotting Calculator</div>
+                        <div class="mobile-nav-card-desc">Decay equation plotting &amp; metrics</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="form.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">📝 Assignment 3: Contact Form</div>
+                        <div class="mobile-nav-card-desc">Validated client-side user input</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="assignment1.html" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">🌐 Assignment 1: Hello World</div>
+                        <div class="mobile-nav-card-desc">First published GitHub Pages site</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&rarr;</span>
+                </a>
+
+                <a href="https://www.w3schools.com/" target="_blank" rel="noopener" class="mobile-nav-card">
+                    <div>
+                        <div class="mobile-nav-card-title">🔗 W3Schools Web Tutorial</div>
+                        <div class="mobile-nav-card-desc">Official reference (opens in new tab)</div>
+                    </div>
+                    <span class="mobile-nav-card-arrow">&#x2197;</span>
+                </a>
+            </div>
+        </main>
+
+        <!-- Mobile App Fixed Bottom Navigation Bar -->
+        <nav class="mobile-bottom-bar" aria-label="Quick mobile navigation">
+            <a href="mobile.html" class="mobile-bottom-tab active">
+                <span class="tab-icon">&#127968;</span>
+                <span>Home</span>
+            </a>
+            <a href="assignments.html" class="mobile-bottom-tab">
+                <span class="tab-icon">&#128193;</span>
+                <span>Work</span>
+            </a>
+            <a href="assignment10.html" class="mobile-bottom-tab">
+                <span class="tab-icon">&#9889;</span>
+                <span>Audit</span>
+            </a>
+            <a href="index.html" class="mobile-bottom-tab">
+                <span class="tab-icon">&#128187;</span>
+                <span>Desktop</span>
+            </a>
+        </nav>
+    </div>
+
+    <script src="mobile.js"></script>
+</body>
+</html>

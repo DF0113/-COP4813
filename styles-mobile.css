@@ -1,0 +1,217 @@
+/**
+ * COP4813 - Dedicated Mobile Stylesheet (Option 1 Alternative)
+ * Student: Dakota Freed
+ * 
+ * Optimized specifically for small touchscreens, one-handed mobile ergonomics,
+ * and high-contrast readable elements under varying mobile light conditions.
+ */
+
+:root {
+    --primary-color: #173f5f;
+    --accent-color: #20639b;
+    --highlight-color: #f6d55c;
+    --bg-light: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-dark: #1e293b;
+    --text-muted: #64748b;
+    --min-touch-target: 48px;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: rgba(32, 99, 155, 0.2);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    font-size: 16px; /* Base 16px prevents iOS auto-zoom on input */
+}
+
+header {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 16px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+}
+
+header p {
+    font-size: 0.85rem;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* Mobile Touch Navigation */
+nav {
+    background-color: var(--accent-color);
+    position: sticky;
+    top: 66px;
+    z-index: 99;
+}
+
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: var(--min-touch-target);
+    background-color: var(--primary-color);
+    color: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-toggle:active {
+    background-color: #0b1e2e;
+}
+
+.menu-icon {
+    font-size: 1.25rem;
+    margin-right: 8px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    background-color: #1a4f7c;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav ul.nav-open {
+    display: block;
+}
+
+nav li {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+nav li:last-child {
+    border-bottom: none;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    min-height: var(--min-touch-target);
+    color: #ffffff;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-size: 1rem;
+}
+
+nav a:active,
+nav a.touch-active {
+    background-color: var(--primary-color);
+}
+
+/* Main Content Area */
+main {
+    max-width: 100%;
+    margin: 12px;
+    padding: 0;
+    background: transparent;
+}
+
+section {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+h2 {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--bg-light);
+    padding-bottom: 6px;
+}
+
+p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+a {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.profile-image {
+    width: 96px;
+    height: 96px;
+    display: block;
+    margin: 10px auto 16px;
+}
+
+ul {
+    padding-left: 20px;
+    margin: 0 0 16px;
+}
+
+li {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+/* Buttons and Links */
+button,
+.button-link,
+.banner-btn {
+    min-height: var(--min-touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: bold;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+button:active,
+.banner-btn:active {
+    background-color: var(--primary-color);
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    text-align: center;
+    padding: 24px 16px;
+    font-size: 0.85rem;
+    margin-top: 24px;
+}
+
+footer p {
+    margin: 0;
+}
