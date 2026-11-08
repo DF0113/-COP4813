@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assignment 11: Dynamic Objects Class Advising Tool for Daytona State College BSIT program by Dakota Freed.">
+    <meta name="author" content="Dakota Freed">
+    <title>Assignment 11: Class Advising Tool | Dakota Freed</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Assignment 11: Dynamic Objects &amp; Class Advising Tool</h1>
+        <p>COP4813 Web Systems</p>
+    </header>
+
+    <nav aria-label="Main menu" id="main-nav">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+            <span class="menu-icon" aria-hidden="true">&#9776;</span>
+            <span class="menu-text">Menu</span>
+        </button>
+        <ul id="nav-menu" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="assignments.html">My Assignments</a></li>
+            <li><a href="assignment1.html">Assignment 1</a></li>
+            <li><a href="form.html">Assignment 3 Form</a></li>
+            <li><a href="calculator.html">Assignment 4 Calculator</a></li>
+            <li><a href="spirograph.html">Assignment 5 Canvas</a></li>
+            <li><a href="json.html">Assignment 6 JSON</a></li>
+            <li><a href="cards.html">Assignment 7 Drag &amp; Drop</a></li>
+            <li><a href="animation.html">Assignment 9 Animation</a></li>
+            <li><a href="assignment10.html">Assignment 10 Mobile</a></li>
+            <li><a href="advisor.html" class="active">Assignment 11 Advisor</a></li>
+            <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Advising Tool Overview & Program Guide -->
+        <section class="advisor-intro-section">
+            <h2>Academic Advising &amp; Degree Planner Tool</h2>
+            <p>
+                This application serves as an interactive curriculum planning tool for the <strong>Bachelor of Science in Information Technology (BSIT)</strong> program at <strong>Daytona State College</strong>.
+                All curriculum specifications, prerequisite rules, course descriptions, and offering data are modeled in a structured JSON architecture. Interface components are dynamically generated at runtime using client-side JavaScript.
+            </p>
+
+            <div class="advisor-legend-bar">
+                <span class="legend-title">Course Status Key:</span>
+                <span class="legend-item legend-taken"><span class="legend-swatch"></span> Completed (Taken)</span>
+                <span class="legend-item legend-eligible"><span class="legend-swatch"></span> Eligible (Prerequisites Met)</span>
+                <span class="legend-item legend-locked"><span class="legend-swatch"></span> Locked (Prerequisites Not Met)</span>
+                <span class="legend-item legend-fulfilled"><span class="legend-swatch"></span> Satisfied by Alternative Option</span>
+            </div>
+        </section>
+
+        <!-- Degree Progress Analytics Dashboard -->
+        <section class="advisor-analytics-section">
+            <h3>BSIT Degree Progress Dashboard</h3>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar-header">
+                    <span>Upper-Division Completion</span>
+                    <strong id="metric-progress-percent">0%</strong>
+                </div>
+                <div class="progress-bar-track">
+                    <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-label">Completed Credits</div>
+                    <div class="metric-value" id="metric-credits-completed">0 / 60 cr</div>
+                    <div class="metric-sub">Upper-division requirements</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Planned in Schedule</div>
+                    <div class="metric-value" id="metric-credits-planned">0 cr</div>
+                    <div class="metric-sub">Scheduled across terms</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Eligible to Take Now</div>
+                    <div class="metric-value" id="metric-eligible-courses">0 Courses</div>
+                    <div class="metric-sub">Prerequisites fully met</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick-Load Advising Presets -->
+        <section class="advisor-presets-section">
+            <h3>Quick Student Advising Scenarios</h3>
+            <p class="field-help">Select a scenario to test dynamic prerequisite evaluation, mutual exclusion, and unlocking in real time:</p>
+            <div class="preset-buttons">
+                <button type="button" class="preset-btn" data-preset="transfer">🎓 New Transfer Student (Foundations Done)</button>
+                <button type="button" class="preset-btn" data-preset="junior">🎓 Mid-Program Junior (Unlocks Web Systems I)</button>
+                <button type="button" class="preset-btn" data-preset="senior">🎓 Graduating Senior (Unlocks Senior Capstone)</button>
+                <button type="button" class="preset-btn" data-preset="clean">🔄 Reset to Clean Slate</button>
+            </div>
+        </section>
+
+        <!-- Drag-and-Drop Semester Course Planner -->
+        <section class="semester-planner-section">
+            <div class="planner-header">
+                <div>
+                    <h3>Drag-and-Drop Semester Schedule Planner</h3>
+                    <p class="field-help">Drag eligible course cards into semester columns below to map out your upcoming terms:</p>
+                </div>
+                <div class="planner-actions">
+                    <button type="button" id="btn-add-semester" class="btn-primary">+ Add Semester Term</button>
+                    <button type="button" id="btn-export-plan" class="btn-secondary">&#128190; Export Plan (JSON)</button>
+                    <button type="button" id="btn-print-summary" class="btn-secondary">&#128438; Print Plan</button>
+                    <button type="button" id="btn-clear-plan" class="button-link-inline">Clear Schedule</button>
+                </div>
+            </div>
+
+            <div id="semester-columns-container" class="semester-columns-grid">
+                <!-- Semester columns dynamically rendered by advisor.js -->
+            </div>
+        </section>
+
+        <!-- Course Search & Filter Bar -->
+        <section class="advisor-filter-section">
+            <div class="advisor-filter-bar">
+                <div class="search-input-wrapper">
+                    <label for="search-course" class="visually-hidden">Search Courses</label>
+                    <input type="text" id="search-course" placeholder="🔍 Search by course code, title, or topic (e.g., Java, Linux, COP4813)...">
+                </div>
+
+                <div class="filter-controls-group">
+                    <div class="filter-item">
+                        <label for="filter-category">Category:</label>
+                        <select id="filter-category">
+                            <option value="all">All Curriculum Categories</option>
+                            <option value="foundation">Lower-Division Foundations</option>
+                            <option value="core">Upper-Division IT Core</option>
+                            <option value="advanced">Specialization Electives</option>
+                            <option value="capstone">Senior Capstone</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-item">
+                        <label for="filter-status">Status:</label>
+                        <select id="filter-status">
+                            <option value="all">All Course Statuses</option>
+                            <option value="eligible">⚡ Eligible to Take (Prereqs Met)</option>
+                            <option value="taken">✔ Completed (Taken)</option>
+                            <option value="locked">🔒 Locked (Prereqs Missing)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Curriculum Container -->
+        <section class="curriculum-main-section">
+            <div id="curriculum-container" class="curriculum-container">
+                <!-- Course cards dynamically generated from JSON via advisor.js -->
+            </div>
+        </section>
+
+        <!-- Technical Implementation & Modifications Report -->
+        <section class="analysis-box">
+            <h3>Technical Implementation &amp; Software Specifications</h3>
+            <ol>
+                <li>
+                    <strong>JSON Data Architecture:</strong> The entire course curriculum, prerequisite logic, category metadata, and catalog references are modeled in structured JSON (<code>bsit_courses.json</code>). Courses include credit values, term availability, descriptions, and system advising notes.
+                </li>
+                <li>
+                    <strong>Advanced Boolean Prerequisite Engine:</strong> The system supports single, <code>AND</code>, and <code>OR</code> prerequisites with recursive nesting. For example, <em>Web Systems I (COP4813)</em> requires <code>(COP2001 OR COP2800) AND CGS2820</code>. When any prerequisite is missing, the course card is dynamically locked with specific missing requirements highlighted.
+                </li>
+                <li>
+                    <strong>Mutually Exclusive Course Business Rules:</strong> For requirements where students choose between two alternative pathways (such as <em>COP2001 Computer Programming Concepts</em> vs <em>COP2800 Java Programming</em>), checking one course marks the requirement as satisfied and automatically disables the partner course from being required.
+                </li>
+                <li>
+                    <strong>Dynamic Course Note Attachment:</strong> The data model and UI support two layers of notes: official system program notes (e.g. advising recommendations) and interactive student-attached notes (e.g., target semester, achieved grades, transfer credits). Notes are dynamically attached to the course object and saved in browser <code>localStorage</code>.
+                </li>
+                <li>
+                    <strong>HTML5 Drag-and-Drop Dynamic Semester Planning:</strong> Eligible course cards feature native HTML5 Drag and Drop (<code>dragstart</code>, <code>dragover</code>, <code>drop</code>) allowing students to drag courses into customizable semester bins. Semesters dynamically recalculate total credit hours and flag heavy credit loads (&gt; 15 credits). Touch and keyboard users are supported via inline "+ Add to Term" dropdown menus.
+                </li>
+                <li>
+                    <strong>Curriculum Progress Analytics:</strong> The dashboard recalculates total completed credits, planned credits, remaining degree requirements, and overall percentage completion whenever courses or semesters are modified.
+                </li>
+            </ol>
+            <p><a href="assignments.html">&larr; Return to My Assignments</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Created by Dakota Freed for COP4813 Web Systems</p>
+    </footer>
+
+    <script src="mobile.js"></script>
+    <script src="advisor.js"></script>
+</body>
+</html>

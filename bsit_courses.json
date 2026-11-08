@@ -1,0 +1,424 @@
+{
+  "program": {
+    "id": "BSIT-DSC",
+    "name": "Bachelor of Science in Information Technology (BSIT)",
+    "institution": "Daytona State College",
+    "department": "School of Computer Science & Angela and D.S. Patel School of Engineering Technology",
+    "totalCreditsRequired": 120,
+    "upperDivisionCredits": 60,
+    "catalogYear": "2026-2027",
+    "description": "The BSIT degree prepares graduates for technical and leadership positions in software development, cybersecurity, network architecture, web systems, and systems integration. The curriculum builds upon foundational computing concepts with advanced technical coursework and a capstone project."
+  },
+  "categories": [
+    {
+      "id": "foundation",
+      "name": "Lower-Division Foundation & Programming",
+      "description": "Foundational mathematics, networking, and programming fundamentals required before upper-division coursework."
+    },
+    {
+      "id": "core",
+      "name": "Upper-Division IT Core",
+      "description": "Core computer science, software engineering, web systems, and network communication courses."
+    },
+    {
+      "id": "advanced",
+      "name": "Advanced Specialization Electives",
+      "description": "Technical depth in cybersecurity, human-computer interaction, and database systems."
+    },
+    {
+      "id": "capstone",
+      "name": "Senior Capstone & Professional Practice",
+      "description": "Comprehensive integration project and IT project management."
+    }
+  ],
+  "courses": [
+    {
+      "code": "MAC1105",
+      "title": "College Algebra",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring", "Summer"],
+      "prereq": null,
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Review of algebraic functions, linear and quadratic equations, inequalities, graphs, systems of equations, and applications.",
+      "systemNote": "Foundational general education mathematics requirement for all computing degrees.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/mac-mathematics-calculus-and-precalculus/1000/mac-1105/"
+    },
+    {
+      "code": "STA2023",
+      "title": "Elementary Statistics",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring", "Summer"],
+      "prereq": {
+        "type": "and",
+        "rules": ["MAC1105"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Fundamental concepts in probability, descriptive statistics, binomial and normal distributions, hypothesis testing, and regression analysis.",
+      "systemNote": "Requires MAC1105 with a grade of C or higher.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/sta-statistics/2000/sta-2023/"
+    },
+    {
+      "code": "CGS2100",
+      "title": "Microcomputer Applications",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring", "Summer"],
+      "prereq": null,
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Comprehensive study of microcomputer hardware, operating systems, word processing, spreadsheets, databases, and presentation software.",
+      "systemNote": "Foundational computing literacy course. No prerequisites required.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cgs-computer-general-studies/2000/cgs-2100/"
+    },
+    {
+      "code": "CTS2321",
+      "title": "Linux Fundamentals",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": null,
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Introduction to Linux commands, file system hierarchy, user permissions, shell environments, scripting, and basic process management.",
+      "systemNote": "Essential prerequisite for upper-division networking and server administration tracks.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cts-computer-technology-and-skills/2000/cts-2321/"
+    },
+    {
+      "code": "CET1112C",
+      "title": "Digital Fundamentals & Lab",
+      "credits": 4,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["MAC1105"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Study of binary number systems, Boolean algebra, logic gates, combinational and sequential circuits, flip-flops, counters, and registers with hands-on lab experiments.",
+      "systemNote": "Requires MAC1105. Includes integrated lab component.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cet-computer-engineering-technology/1000/cet-1112c/"
+    },
+    {
+      "code": "COP2001",
+      "title": "Computer Programming Concepts",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["MAC1105"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": "COP2800",
+      "description": "Fundamental programming constructs including data types, decision structures, iterative loops, modular design, array processing, and algorithms.",
+      "systemNote": "MUTUALLY EXCLUSIVE OPTION: Students must choose either COP2001 OR COP2800. You do not need to take both.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cop-computer-programming/2000/cop-2001/"
+    },
+    {
+      "code": "COP2800",
+      "title": "Computer Programming I (Java)",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring", "Summer"],
+      "prereq": {
+        "type": "and",
+        "rules": ["MAC1105"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": "COP2001",
+      "description": "Introduction to object-oriented programming with Java. Topics include classes, objects, inheritance, polymorphism, arrays, exception handling, and GUI foundations.",
+      "systemNote": "MUTUALLY EXCLUSIVE OPTION: Students must choose either COP2800 OR COP2001. Recommended for software and data tracks.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cop-computer-programming/2000/cop-2800/"
+    },
+    {
+      "code": "CGS2820",
+      "title": "Web Programming I",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "or",
+        "rules": ["CGS2100", "COP2001", "COP2800"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Creation of standards-compliant web pages using HTML5, modern CSS3 layout techniques, responsive media queries, and basic DOM scripting.",
+      "systemNote": "Requires CGS2100 OR COP2001 OR COP2800.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cgs-computer-general-studies/2000/cgs-2820/"
+    },
+    {
+      "code": "COP2805",
+      "title": "Computer Programming II (Advanced Java)",
+      "credits": 3,
+      "category": "foundation",
+      "level": "Lower Division",
+      "terms": ["Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["COP2800"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Advanced object-oriented programming in Java including generics, collection frameworks, multithreading, networking, database connectivity via JDBC, and UI event handling.",
+      "systemNote": "Requires COP2800 with a grade of C or higher.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cop-computer-programming/2000/cop-2805/"
+    },
+    {
+      "code": "COP3530",
+      "title": "Data Structures & Algorithms",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "or",
+        "rules": ["COP2800", "COP2001"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Study of abstract data types, linked lists, stacks, queues, trees, graphs, sorting and searching algorithms, recursion, and algorithm efficiency analysis (Big-O).",
+      "systemNote": "Requires either COP2800 OR COP2001.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cop-computer-programming/3000/cop-3530/"
+    },
+    {
+      "code": "CNT4007",
+      "title": "Data and Computer Communications",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "or",
+        "rules": ["CTS2321", "CET1112C"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "In-depth analysis of data communications, OSI reference model, TCP/IP protocol suite, transmission media, physical and data-link protocols, routing, and switching.",
+      "systemNote": "Requires Linux Fundamentals (CTS2321) OR Digital Fundamentals (CET1112C).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cnt-computer-networks/4000/cnt-4007/"
+    },
+    {
+      "code": "CEN4010",
+      "title": "Software Engineering",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "or",
+        "rules": ["COP3530", "COP2805"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Software development lifecycle models (Agile, Scrum, Waterfall), requirements elicitation, UML architectural modeling, design patterns, testing strategies, and QA metrics.",
+      "systemNote": "Requires Data Structures (COP3530) OR Advanced Java (COP2805).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cen-computer-engineering/4000/cen-4010/"
+    },
+    {
+      "code": "COP4813",
+      "title": "Web Systems I",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": [
+          {
+            "type": "or",
+            "rules": ["COP2001", "COP2800"]
+          },
+          "CGS2820"
+        ]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Advanced client-side web application development using JavaScript, DOM manipulation, asynchronous JSON communication, HTML5 Canvas, drag-and-drop, and accessibility standards.",
+      "systemNote": "Requires (COP2001 OR COP2800) AND CGS2820. Core requirement for BSIT degree.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cop-computer-programming/4000/cop-4813/"
+    },
+    {
+      "code": "CNT4703",
+      "title": "Voice and Data Network Design",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["CNT4007"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Engineering and design of converged enterprise networks supporting unified communications, VoIP, quality of service (QoS), VLAN segmentation, and redundant topologies.",
+      "systemNote": "Requires Data and Computer Communications (CNT4007).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cnt-computer-networks/4000/cnt-4703/"
+    },
+    {
+      "code": "CIS4250",
+      "title": "Ethical and Legal Issues in IT",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring", "Summer"],
+      "prereq": {
+        "type": "or",
+        "rules": ["CGS2100", "CTS2321"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Investigation of legal, ethical, and societal impacts of computing technology including intellectual property, digital privacy, cyber law, software liability, and professional codes of conduct.",
+      "systemNote": "Recommended for Junior year standing.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cis-computer-information-systems/4000/cis-4250/"
+    },
+    {
+      "code": "CTS3348",
+      "title": "Linux System Administration",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["CTS2321"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Advanced server administration, system installation, storage volumes (LVM), DNS, DHCP, Apache/Nginx web servers, network file sharing (NFS/Samba), and automated bash scripting.",
+      "systemNote": "Requires Linux Fundamentals (CTS2321).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cts-computer-technology-and-skills/3000/cts-3348/"
+    },
+    {
+      "code": "ISM4320",
+      "title": "Information Systems Security",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["CNT4007"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Security policy development, symmetric and asymmetric cryptography, access control matrices, authentication mechanisms, risk management, and intrusion detection systems.",
+      "systemNote": "Requires Data and Computer Communications (CNT4007).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/ism-information-systems-management/4000/ism-4320/"
+    },
+    {
+      "code": "CEN4801",
+      "title": "Systems Integration",
+      "credits": 3,
+      "category": "core",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["CEN4010"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Integration of enterprise heterogeneous hardware and software subsystems. Explores middleware architectures, RESTful APIs, enterprise messaging buses, and end-to-end integration testing.",
+      "systemNote": "Requires Software Engineering (CEN4010).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cen-computer-engineering/4000/cen-4801/"
+    },
+    {
+      "code": "CAP4104",
+      "title": "Human-Computer Interaction",
+      "credits": 3,
+      "category": "advanced",
+      "level": "Upper Division",
+      "terms": ["Fall"],
+      "prereq": {
+        "type": "or",
+        "rules": ["COP4813", "CEN4010"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "User experience (UX) research, accessibility compliance (WCAG), cognitive engineering, heuristic usability evaluations, interactive wireframing, and user testing methodologies.",
+      "systemNote": "Requires Web Systems I (COP4813) OR Software Engineering (CEN4010).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cap-computer-applications/4000/cap-4104/"
+    },
+    {
+      "code": "COP4708",
+      "title": "Advanced Database Management",
+      "credits": 3,
+      "category": "advanced",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "or",
+        "rules": ["CGS2100", "COP2800", "COP2001"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Relational database design, 3NF/BCNF normalization, advanced SQL stored procedures, transaction management (ACID), indexing optimization, and NoSQL databases.",
+      "systemNote": "Requires introductory programming (COP2001/COP2800) OR CGS2100.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cop-computer-programming/4000/cop-4708/"
+    },
+    {
+      "code": "CNT4403",
+      "title": "Network Security & Firewalls",
+      "credits": 3,
+      "category": "advanced",
+      "level": "Upper Division",
+      "terms": ["Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["ISM4320"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Design and deployment of stateful packet inspection firewalls, DMZ architectures, virtual private networks (IPsec/SSL VPNs), proxy servers, and defense-in-depth perimeter protection.",
+      "systemNote": "Requires Information Systems Security (ISM4320).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cnt-computer-networks/4000/cnt-4403/"
+    },
+    {
+      "code": "CIS4510",
+      "title": "IT Project Management",
+      "credits": 3,
+      "category": "capstone",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["CEN4010"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Project management methodologies (PMBOK, Agile), work breakdown structures (WBS), Gantt scheduling, risk assessment, budget estimation, resource allocation, and team leadership.",
+      "systemNote": "Requires Software Engineering (CEN4010). Co-requisite/precursor for Senior Design Capstone.",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cis-computer-information-systems/4000/cis-4510/"
+    },
+    {
+      "code": "CEN4930",
+      "title": "Senior IT Capstone Project",
+      "credits": 3,
+      "category": "capstone",
+      "level": "Upper Division",
+      "terms": ["Fall", "Spring"],
+      "prereq": {
+        "type": "and",
+        "rules": ["CEN4801", "CIS4510", "COP4813"]
+      },
+      "coreq": null,
+      "mutuallyExclusiveWith": null,
+      "description": "Culminating senior design project. Students collaborate in teams to engineer, document, test, deploy, and publicly present an end-to-end enterprise IT solution for an industry client.",
+      "systemNote": "Graduating term course. Requires Systems Integration (CEN4801), IT Project Management (CIS4510), AND Web Systems I (COP4813).",
+      "catalogUrl": "https://daytonastate.smartcatalogiq.com/en/2026-2027/catalog/courses/cen-computer-engineering/4000/cen-4930/"
+    }
+  ]
+}
