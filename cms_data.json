@@ -1,0 +1,408 @@
+{
+  "title": "Content Management Systems (CMS) Comparative Analysis & Technical Evaluation",
+  "course": "COP4813 Web Systems",
+  "student": "Dakota Freed",
+  "institution": "Daytona State College",
+  "lastUpdated": "2026-11-15",
+  "description": "A comparative technical study evaluating six major Content Management Systems (CMS) across diverse paradigms: Traditional Monolithic Open Source, Enterprise Open Source, Community Open Source, Headless/API-First, Cloud SaaS E-Commerce, and Modern Jamstack Publishing.",
+  "columns": [
+    "System",
+    "Produced/Sold by",
+    "Technology Base",
+    "Major Capabilities",
+    "Major Limitations",
+    "Example Site"
+  ],
+  "systems": [
+    {
+      "id": "wordpress",
+      "system": "WordPress",
+      "category": "Traditional Open Source",
+      "producedSoldBy": "Open Source (WordPress Foundation) & Automattic; supported natively by virtually all commercial hosting companies worldwide",
+      "supportDetails": {
+        "model": "Open Source (GPLv2)",
+        "maintainer": "WordPress Foundation & Automattic Community",
+        "hostingAvailability": "Universal (Shared, VPS, Dedicated, Cloud, & Managed Hosts like WP Engine, Kinsta, Pressable)"
+      },
+      "technologyBase": {
+        "summary": "PHP, MySQL / MariaDB, Apache / Nginx, Gutenberg React Editor",
+        "databaseLayer": "MySQL (5.7+) / MariaDB (10.4+)",
+        "serverLayer": "PHP (7.4 - 8.3+), Apache HTTP Server / Nginx, Composer support",
+        "clientLayer": "HTML5, CSS3, JavaScript (React-powered Gutenberg Block Editor), REST API"
+      },
+      "majorCapabilities": [
+        "Vast theme ecosystem with >11,000 free themes on WordPress.org and thousands of commercial designs",
+        "Enormous plugin directory (>59,000 plugins) extending SEO, security, forms, and e-commerce via WooCommerce",
+        "Built-in REST API enabling decoupled headless front-ends (Next.js, Nuxt, React, mobile apps)",
+        "Gutenberg block-based visual page editing and Full-Site Editing (FSE) block themes",
+        "Massive global community support, comprehensive documentation, and extensible hook/filter architecture"
+      ],
+      "majorLimitations": [
+        "Elevated security vulnerability surface primarily originating from unmaintained third-party plugins and themes",
+        "Performance degradation and database bloat (e.g., wp_options, wp_postmeta) without caching and CDN layers",
+        "Frequent core, theme, and plugin update cycles necessitating ongoing regression testing and backups",
+        "Monolithic relational database architecture requires intentional optimization to scale under massive enterprise concurrency"
+      ],
+      "exampleSites": [
+        {
+          "name": "TechCrunch",
+          "url": "https://techcrunch.com/",
+          "description": "High-volume global technology journalism and breaking startup news portal"
+        },
+        {
+          "name": "The White House",
+          "url": "https://www.whitehouse.gov/",
+          "description": "Official executive branch website of the United States Federal Government"
+        },
+        {
+          "name": "Sony Music",
+          "url": "https://www.sonymusic.com/",
+          "description": "Global entertainment network showcasing record labels and artist multimedia catalogues"
+        }
+      ],
+      "officialSite": "https://wordpress.org/",
+      "sources": [
+        {
+          "title": "WordPress.org Official Portal",
+          "url": "https://wordpress.org/",
+          "category": "Official"
+        },
+        {
+          "title": "WordPress Developer Handbook & Core APIs",
+          "url": "https://developer.wordpress.org/",
+          "category": "Documentation"
+        },
+        {
+          "title": "WordPress Security Advisory & Guidelines",
+          "url": "https://developer.wordpress.org/plugins/security/",
+          "category": "Security"
+        }
+      ]
+    },
+    {
+      "id": "drupal",
+      "system": "Drupal",
+      "category": "Enterprise Open Source",
+      "producedSoldBy": "Open Source (Drupal Association); enterprise commercial support and cloud platform hosted by Acquia and certified digital agencies",
+      "supportDetails": {
+        "model": "Open Source (GPLv2+)",
+        "maintainer": "Drupal Association & Global Contributor Community",
+        "hostingAvailability": "Enterprise PaaS / Cloud (Acquia Cloud, Pantheon, Platform.sh, AWS, dedicated Linux servers)"
+      },
+      "technologyBase": {
+        "summary": "PHP (Symfony), MySQL / PostgreSQL, Twig Templating, JSON:API",
+        "databaseLayer": "MySQL (5.7+), MariaDB, PostgreSQL (12+), or SQLite",
+        "serverLayer": "PHP (8.1 - 8.3+), Symfony framework components, Composer package manager, Apache / Nginx",
+        "clientLayer": "Twig templating engine, HTML5, modern JavaScript, decoupled/headless front-ends (React, Vue, Next.js)"
+      },
+      "majorCapabilities": [
+        "Granular Role-Based Access Control (RBAC) and complex taxonomy systems for multi-department organizations",
+        "Outstanding security track record overseen by a dedicated, proactive Drupal Security Team",
+        "Built-in multilingual translation architecture supporting over 100 languages out of the box",
+        "Flexible content modeling with custom content types, entity fields, and dynamic Views query builder",
+        "Native decoupled and headless capabilities via integrated JSON:API and RESTful Web Services modules"
+      ],
+      "majorLimitations": [
+        "Steep learning curve requiring seasoned PHP/Symfony software engineers and specialized sysadmin DevOps skills",
+        "Higher upfront development, implementation, and long-term infrastructure maintenance costs",
+        "Complex module dependency chains that can make major version architectural upgrades labor-intensive",
+        "Smaller ecosystem of off-the-shelf commercial visual themes compared to mainstream consumer CMS platforms"
+      ],
+      "exampleSites": [
+        {
+          "name": "NASA",
+          "url": "https://www.nasa.gov/",
+          "description": "United States national civil space program and aeronautics research portal"
+        },
+        {
+          "name": "Australian Government",
+          "url": "https://www.australia.gov.au/",
+          "description": "Official centralized portal connecting citizens to all Australian federal departments"
+        },
+        {
+          "name": "The Weather Channel",
+          "url": "https://weather.com/",
+          "description": "High-throughput weather forecasting and meteorology data platform"
+        }
+      ],
+      "officialSite": "https://www.drupal.org/",
+      "sources": [
+        {
+          "title": "Drupal Association Official Site",
+          "url": "https://www.drupal.org/",
+          "category": "Official"
+        },
+        {
+          "title": "Drupal Community Documentation & API Guides",
+          "url": "https://www.drupal.org/docs",
+          "category": "Documentation"
+        },
+        {
+          "title": "Drupal Security Advisories & Policy",
+          "url": "https://www.drupal.org/security",
+          "category": "Security"
+        }
+      ]
+    },
+    {
+      "id": "joomla",
+      "system": "Joomla",
+      "category": "Community Open Source",
+      "producedSoldBy": "Open Source (Open Source Matters, Inc.); volunteer non-profit community project supported by international hosting providers",
+      "supportDetails": {
+        "model": "Open Source (GPLv2)",
+        "maintainer": "Open Source Matters, Inc. & Global Volunteer Teams",
+        "hostingAvailability": "Broad (Shared Linux/Windows hosts, VPS, Managed Clouds, cPanel/Plesk 1-click installers)"
+      },
+      "technologyBase": {
+        "summary": "PHP (Joomla MVC Framework), MySQL / MariaDB, Bootstrap, Web Services API",
+        "databaseLayer": "MySQL (5.6+), MariaDB, or PostgreSQL",
+        "serverLayer": "PHP (7.4 - 8.3+), Joomla Object-Oriented Framework (MVC), Apache / Nginx / IIS",
+        "clientLayer": "HTML5, CSS3, Bootstrap-integrated responsive admin and frontend templates, JavaScript"
+      },
+      "majorCapabilities": [
+        "Native multilingual content management directly in core without needing third-party extension packages",
+        "Granular Access Control Lists (ACL) featuring 9 default permission groups and customizable permission inheritances",
+        "Rigorous Model-View-Controller (MVC) extension architecture separating Components, Modules, and Plugins",
+        "Built-in user privacy tools, automated consent logging, and native multi-factor authentication (MFA/2FA)",
+        "Native content version history, redirect manager, banner management, and OpenAPI-compliant Web Services"
+      ],
+      "majorLimitations": [
+        "Extension marketplace is significantly smaller than WordPress, with many quality extensions requiring commercial purchase",
+        "Administrative dashboard presents higher navigational complexity and fragmented settings screens",
+        "Historical major upgrades (e.g., Joomla 3 to 4) introduced breaking template and extension incompatibilities",
+        "Requires active database optimization and server tuning to maintain low latency on entry-level shared hosting"
+      ],
+      "exampleSites": [
+        {
+          "name": "Peugeot",
+          "url": "https://www.peugeot.com/",
+          "description": "Global French automotive manufacturer corporate showcase and international network"
+        },
+        {
+          "name": "Linux Foundation Events",
+          "url": "https://events.linuxfoundation.org/",
+          "description": "Centralized conference, summit, and registration portal for open source initiatives"
+        },
+        {
+          "name": "iTWire",
+          "url": "https://itwire.com/",
+          "description": "Prominent Australian telecommunications, IT infrastructure, and digital business publication"
+        }
+      ],
+      "officialSite": "https://www.joomla.org/",
+      "sources": [
+        {
+          "title": "Joomla Official Portal",
+          "url": "https://www.joomla.org/",
+          "category": "Official"
+        },
+        {
+          "title": "Joomla Official Documentation Wiki",
+          "url": "https://docs.joomla.org/",
+          "category": "Documentation"
+        },
+        {
+          "title": "Joomla Security Centre Announcements",
+          "url": "https://developer.joomla.org/security-centre.html",
+          "category": "Security"
+        }
+      ]
+    },
+    {
+      "id": "strapi",
+      "system": "Strapi",
+      "category": "Headless / API-First",
+      "producedSoldBy": "Open Source (Strapi SAS); venture-backed company providing an open-source Community Edition alongside hosted Strapi Cloud",
+      "supportDetails": {
+        "model": "Open Source (MIT / EE Commercial)",
+        "maintainer": "Strapi SAS & Open Source GitHub Contributors",
+        "hostingAvailability": "Strapi Cloud, self-hosted on AWS, DigitalOcean, Heroku, Docker/Kubernetes, Render, or Node.js VPS"
+      },
+      "technologyBase": {
+        "summary": "Node.js (TypeScript/Koa), PostgreSQL / SQLite, Headless (React/Next.js/REST/GraphQL)",
+        "databaseLayer": "PostgreSQL, SQLite, MySQL, or MariaDB (via Knex.js query builder)",
+        "serverLayer": "Node.js (18 - 20+ LTS), Koa / TypeScript backend framework, npm/yarn/pnpm",
+        "clientLayer": "Headless / Front-End Agnostic (Next.js, Nuxt, React, Vue, Svelte, iOS, Android); React-based admin UI"
+      },
+      "majorCapabilities": [
+        "100% JavaScript and TypeScript stack, creating unified language cohesion between front-end and backend teams",
+        "Instant auto-generation of documented RESTful and GraphQL endpoints based on custom data schemas",
+        "Intuitive visual Content-Type Builder featuring repeatable components and dynamic layout zones",
+        "Comprehensive digital media library with automatic responsive image generation and cloud storage providers",
+        "Rich webhooks and API token controls facilitating automated CI/CD deployments and Jamstack rebuilds"
+      ],
+      "majorLimitations": [
+        "Headless architecture provides no built-in visual front-end website—requires designing and hosting a separate UI",
+        "Self-hosting requires Node.js runtime infrastructure management, process supervision (PM2), and database administration",
+        "Advanced enterprise governance (Single Sign-On, custom RBAC permissions, audit logs) locked behind paid tiers",
+        "Breaking schema migrations across major version updates can require custom database transformation scripts"
+      ],
+      "exampleSites": [
+        {
+          "name": "IBM Careers & News",
+          "url": "https://www.ibm.com/",
+          "description": "Global enterprise computing leader delivering developer content and recruiting resources"
+        },
+        {
+          "name": "eBay Motors",
+          "url": "https://www.ebay.com/",
+          "description": "Automotive commerce editorial content and automotive enthusiast storytelling platform"
+        },
+        {
+          "name": "Delivery Hero",
+          "url": "https://www.deliveryhero.com/",
+          "description": "Global online food ordering network coordinating multi-region restaurant editorial content"
+        }
+      ],
+      "officialSite": "https://strapi.io/",
+      "sources": [
+        {
+          "title": "Strapi Official Website",
+          "url": "https://strapi.io/",
+          "category": "Official"
+        },
+        {
+          "title": "Strapi Developer Documentation & Guides",
+          "url": "https://docs.strapi.io/",
+          "category": "Documentation"
+        },
+        {
+          "title": "Strapi GitHub Repository & Open Source Code",
+          "url": "https://github.com/strapi/strapi",
+          "category": "Repository"
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "system": "Shopify",
+      "category": "Cloud SaaS E-Commerce",
+      "producedSoldBy": "Commercial Cloud SaaS (Shopify Inc., NYSE: SHOP); proprietary fully managed cloud platform with 24/7 dedicated support",
+      "supportDetails": {
+        "model": "Proprietary Commercial SaaS (Monthly / Annual Subscription)",
+        "maintainer": "Shopify Inc.",
+        "hostingAvailability": "Proprietary Cloud Infrastructure (Hosted globally on Google Cloud Platform with built-in Cloudflare CDN)"
+      },
+      "technologyBase": {
+        "summary": "Ruby on Rails / Go, Managed Cloud (Vitess/MySQL), Liquid, Hydrogen (Remix)",
+        "databaseLayer": "Managed cloud database clusters (Vitess, MySQL, Redis, Memcached on Google Cloud Platform)",
+        "serverLayer": "Ruby on Rails, Go microservices, Storefront GraphQL API, Admin REST API",
+        "clientLayer": "Liquid template engine, HTML5, CSS3, JavaScript, or Headless Storefront via Hydrogen (Remix) / Oxygen"
+      },
+      "majorCapabilities": [
+        "Turnkey e-commerce infrastructure with integrated payment processing (Shopify Payments), multi-currency, and automated taxes",
+        "Industry-leading 99.99% uptime with automated elastic auto-scaling during high-volume shopping events (Black Friday/Cyber Monday)",
+        "Vibrant App Store with >8,000 vetted apps for fulfillment, drop-shipping, marketing automation, and inventory",
+        "Unified omni-channel selling across online storefronts, retail POS terminals, TikTok, Instagram, and Amazon",
+        "Modern developer ecosystem featuring Hydrogen (Remix-based headless framework) and Oxygen serverless hosting"
+      ],
+      "majorLimitations": [
+        "Ongoing monthly subscription fees plus transaction fee surcharges when not utilizing Shopify Payments",
+        "Proprietary vendor lock-in; migrating away requires exporting raw CSVs and rebuilding storefront architecture from scratch",
+        "Checkout page customization is locked and restricted to high-cost Shopify Plus enterprise plans",
+        "Limited built-in blogging and content taxonomy capabilities compared to dedicated editorial CMS platforms"
+      ],
+      "exampleSites": [
+        {
+          "name": "Gymshark",
+          "url": "https://www.gymshark.com/",
+          "description": "Multi-million dollar international fitness apparel and conditioning accessories brand"
+        },
+        {
+          "name": "Red Bull Shop",
+          "url": "https://www.redbullshop.com/",
+          "description": "Official worldwide athlete merchandise, racing gear, and lifestyle apparel store"
+        },
+        {
+          "name": "Staples Canada",
+          "url": "https://www.staples.ca/",
+          "description": "Nationwide commercial and consumer office supplies, technology, and business services retailer"
+        }
+      ],
+      "officialSite": "https://www.shopify.com/",
+      "sources": [
+        {
+          "title": "Shopify Official Website",
+          "url": "https://www.shopify.com/",
+          "category": "Official"
+        },
+        {
+          "title": "Shopify Developer Platform & API Docs",
+          "url": "https://shopify.dev/",
+          "category": "Documentation"
+        },
+        {
+          "title": "Shopify Liquid Template Language Reference",
+          "url": "https://shopify.dev/docs/api/liquid",
+          "category": "Reference"
+        }
+      ]
+    },
+    {
+      "id": "ghost",
+      "system": "Ghost",
+      "category": "Modern Publishing / Jamstack",
+      "producedSoldBy": "Open Source (Ghost Foundation, non-profit organization); free self-hostable software and official managed Ghost(Pro) hosting",
+      "supportDetails": {
+        "model": "Open Source (MIT License)",
+        "maintainer": "Ghost Foundation (Non-profit) & GitHub Community",
+        "hostingAvailability": "Ghost(Pro) official managed hosting, DigitalOcean 1-click droplet, Docker, Ubuntu VPS with Node.js & Nginx"
+      },
+      "technologyBase": {
+        "summary": "Node.js (Express), MySQL 8 / SQLite, Handlebars, Jamstack Content API",
+        "databaseLayer": "MySQL 8.0+ (production standard) / SQLite 3 (local development & testing)",
+        "serverLayer": "Node.js (18 - 20+ LTS), Express framework, Nginx reverse proxy, systemd process management",
+        "clientLayer": "Handlebars templating engine, Lexical rich-text editor, Vanilla JS, Ghost Content API (Jamstack front-ends)"
+      },
+      "majorCapabilities": [
+        "Lightweight, blazing-fast response times engineered specifically for professional publishers and newsletter authors",
+        "Native audience membership, tiered email newsletters, and paid subscriptions via direct Stripe integration without extra plugins",
+        "Comprehensive built-in technical SEO, structured JSON-LD schema data, XML sitemaps, and social Open Graph tags",
+        "Clean, distraction-free card-based rich-text editor with instant Markdown support and dynamic code/media embeds",
+        "Decoupled Jamstack architecture powered by ultra-fast read-only Content APIs and authenticated Admin APIs"
+      ],
+      "majorLimitations": [
+        "Strictly tailored for blogs, editorial journalism, and newsletters; unsuitable for complex e-commerce or relational catalogs",
+        "Official Ghost(Pro) managed hosting tiers scale up steeply in price based on total audience and member count",
+        "Custom theme development requires working knowledge of Handlebars syntax, Node.js build tooling, and Gulp",
+        "Deliberately lacks a traditional plugin marketplace, requiring webhooks, Zapier, or API middleware for extensions"
+      ],
+      "exampleSites": [
+        {
+          "name": "OpenAI Newsroom",
+          "url": "https://openai.com/news/",
+          "description": "Cutting-edge artificial intelligence research announcements, release notes, and engineering updates"
+        },
+        {
+          "name": "The Stanford Review",
+          "url": "https://stanfordreview.org/",
+          "description": "Prominent student-run university newspaper and independent investigative campus journal"
+        },
+        {
+          "name": "Duolingo Blog",
+          "url": "https://blog.duolingo.com/",
+          "description": "Global language-learning platform engineering insights, linguistics research, and company stories"
+        }
+      ],
+      "officialSite": "https://ghost.org/",
+      "sources": [
+        {
+          "title": "Ghost Official Platform",
+          "url": "https://ghost.org/",
+          "category": "Official"
+        },
+        {
+          "title": "Ghost Developer Documentation & Tutorials",
+          "url": "https://ghost.org/docs/",
+          "category": "Documentation"
+        },
+        {
+          "title": "Ghost Open Source GitHub Repository",
+          "url": "https://github.com/TryGhost/Ghost",
+          "category": "Repository"
+        }
+      ]
+    }
+  ]
+}

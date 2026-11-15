@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assignment 12: Content Management Systems (CMS) Review and Technical Comparison by Dakota Freed for COP4813 Web Systems.">
+    <meta name="author" content="Dakota Freed">
+    <title>Assignment 12: CMS Review | Dakota Freed</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Assignment 12: Content Management Systems (CMS) Review</h1>
+        <p>COP4813 Web Systems</p>
+    </header>
+
+    <nav aria-label="Main menu" id="main-nav">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+            <span class="menu-icon" aria-hidden="true">&#9776;</span>
+            <span class="menu-text">Menu</span>
+        </button>
+        <ul id="nav-menu" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="assignments.html">My Assignments</a></li>
+            <li><a href="assignment1.html">Assignment 1</a></li>
+            <li><a href="form.html">Assignment 3 Form</a></li>
+            <li><a href="calculator.html">Assignment 4 Calculator</a></li>
+            <li><a href="spirograph.html">Assignment 5 Canvas</a></li>
+            <li><a href="json.html">Assignment 6 JSON</a></li>
+            <li><a href="cards.html">Assignment 7 Drag &amp; Drop</a></li>
+            <li><a href="animation.html">Assignment 9 Animation</a></li>
+            <li><a href="assignment10.html">Assignment 10 Mobile</a></li>
+            <li><a href="advisor.html">Assignment 11 Advisor</a></li>
+            <li><a href="cms.html" class="active">Assignment 12 CMS Review</a></li>
+            <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- CMS Research Overview Section -->
+        <section class="cms-intro-section">
+            <h2>Comparative Technical Evaluation of Web Content Management Systems</h2>
+            <p>
+                A <strong>Content Management System (CMS)</strong> provides an abstracted software application layer enabling organizations to create, edit, manage, and publish digital web content without requiring manual authoring of raw HTML, CSS, and database scripts. Modern web content management has evolved across diverse architectural paradigms—ranging from traditional monolithic LAMP stacks to modular enterprise frameworks, decoupled headless APIs, managed cloud SaaS platforms, and lightweight Jamstack publishing engines.
+            </p>
+            <p>
+                This research evaluates <strong>six leading Content Management Systems</strong> representing distinct technical architectures, hosting paradigms, and business use-cases. All data is structured in an external JSON repository (<code>cms_data.json</code>) and asynchronously requested via the browser's <code>fetch()</code> API. The comparison table, metrics summary, category filters, real-time search engine, and architectural inspection modals are generated dynamically at runtime using client-side JavaScript DOM manipulation.
+            </p>
+
+            <!-- Dashboard Analytics Strip -->
+            <div class="cms-stats-dashboard" aria-label="CMS Research Summary Metrics">
+                <div class="cms-stat-card">
+                    <span class="cms-stat-number" id="stat-total-cms">6</span>
+                    <span class="cms-stat-label">Systems Researched</span>
+                </div>
+                <div class="cms-stat-card">
+                    <span class="cms-stat-number" id="stat-open-source">5</span>
+                    <span class="cms-stat-label">Open Source Platforms</span>
+                </div>
+                <div class="cms-stat-card">
+                    <span class="cms-stat-number" id="stat-paradigms">6</span>
+                    <span class="cms-stat-label">Architectural Paradigms</span>
+                </div>
+                <div class="cms-stat-card">
+                    <span class="cms-stat-number">18+</span>
+                    <span class="cms-stat-label">Verified Production Sites</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Control Panel & Filters -->
+        <section class="cms-controls-section" aria-label="Table Controls and Filters">
+            <div class="cms-controls-header">
+                <h3>Filter &amp; Search Comparative Data</h3>
+                <div class="cms-header-actions">
+                    <button type="button" class="btn-secondary" id="view-json-btn" title="Inspect the external JSON source data">
+                        &lt;/&gt; View External JSON Data
+                    </button>
+                    <a href="cms_data.json" target="_blank" class="btn-secondary" title="Direct link to external JSON file">
+                        Raw JSON File &#8599;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="cms-search-bar-wrapper">
+                <div class="cms-search-input-box">
+                    <span class="cms-search-icon" aria-hidden="true">&#128269;</span>
+                    <input type="text" id="cms-search-input" placeholder="Search by system name, database, technology stack, capabilities, or limitations..." aria-label="Search CMS systems">
+                    <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Clear search input" style="display: none;">&times;</button>
+                </div>
+                <div class="cms-result-readout" id="cms-result-count" aria-live="polite">
+                    Loading Content Management Systems...
+                </div>
+            </div>
+
+            <!-- Dynamic Category Filter Tabs -->
+            <div class="category-filter-container">
+                <span class="category-filter-label">Filter by Paradigm:</span>
+                <div class="category-tabs-group" id="category-filter-group" role="group" aria-label="Filter systems by paradigm">
+                    <!-- Populated dynamically via cms.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic CMS Comparison Table Section -->
+        <section class="cms-table-section">
+            <div class="cms-table-heading-row">
+                <h3>Comparative Technical Specification Table</h3>
+                <p class="cms-table-instruction">
+                    Click column headers to sort. Click <strong>Details</strong> to view a deep architectural breakdown and verified citations for each CMS.
+                </p>
+            </div>
+
+            <!-- Loading State Indicator -->
+            <div id="cms-loading-state" class="cms-status-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Loading external CMS dataset from <code>cms_data.json</code>...</p>
+            </div>
+
+            <!-- Error State Indicator -->
+            <div id="cms-error-state" class="cms-error-alert" style="display: none;" role="alert">
+                <h4>Unable to Load CMS Data</h4>
+                <p id="cms-error-message">An error occurred while fetching the JSON dataset.</p>
+                <button type="button" class="btn-primary" id="cms-retry-btn">Retry Fetch</button>
+            </div>
+
+            <!-- Responsive Table Container -->
+            <div class="cms-table-wrapper" id="cms-table-container">
+                <table class="cms-data-table" id="cms-comparison-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="th-sortable" data-sort="system" tabindex="0" role="button" aria-sort="ascending" title="Sort by System name">
+                                System <span class="sort-arrow" aria-hidden="true">&uarr;</span>
+                            </th>
+                            <th scope="col" class="th-sortable" data-sort="support" tabindex="0" role="button" title="Sort by Producer / Support">
+                                Produced / Sold by <span class="sort-arrow" aria-hidden="true">&udarr;</span>
+                            </th>
+                            <th scope="col" class="th-tech">
+                                Technology Base (Database &amp; Software Layers)
+                            </th>
+                            <th scope="col" class="th-caps">
+                                Major Capabilities
+                            </th>
+                            <th scope="col" class="th-limits">
+                                Major Limitations
+                            </th>
+                            <th scope="col" class="th-examples">
+                                Example Site &amp; Sources
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="cms-table-body">
+                        <!-- Populated dynamically via cms.js from cms_data.json -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CMS Selection Decision Matrix / Architectural Guide -->
+        <section class="cms-guide-section">
+            <h3>Architectural Decision Framework: Selecting the Optimal CMS</h3>
+            <p>
+                When selecting an enterprise or client Content Management System, web engineers and solutions architects must align project requirements, technical capacity, and total cost of ownership against the architectural paradigm:
+            </p>
+
+            <div class="cms-decision-grid">
+                <div class="decision-card">
+                    <h4>WordPress</h4>
+                    <span class="decision-paradigm">Traditional Monolithic Open Source</span>
+                    <p><strong>Ideal For:</strong> Content-heavy blogs, editorial publications, marketing websites, and small-to-medium e-commerce storefronts requiring rapid time-to-market.</p>
+                    <div class="decision-verdict"><strong>Best Decision Factor:</strong> Unmatched plugin ecosystem and low barrier to entry for non-technical content editors.</div>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Drupal</h4>
+                    <span class="decision-paradigm">Enterprise Open Source</span>
+                    <p><strong>Ideal For:</strong> Higher education institutions, government portals, healthcare networks, and global enterprises with strict compliance, security, and multi-site requirements.</p>
+                    <div class="decision-verdict"><strong>Best Decision Factor:</strong> Enterprise security record, robust RBAC permissions, and native multi-language translation architecture.</div>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Joomla</h4>
+                    <span class="decision-paradigm">Community Open Source</span>
+                    <p><strong>Ideal For:</strong> Community portals, non-profits, membership associations, and multi-language business portals requiring built-in Access Control Lists.</p>
+                    <div class="decision-verdict"><strong>Best Decision Factor:</strong> Integrated native ACL and multi-language capabilities without requiring heavy third-party add-ons.</div>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Strapi</h4>
+                    <span class="decision-paradigm">Headless / API-First</span>
+                    <p><strong>Ideal For:</strong> Omni-channel applications, native mobile apps, IoT interfaces, and Jamstack static front-ends (Next.js/Nuxt) desiring a 100% JavaScript/TypeScript stack.</p>
+                    <div class="decision-verdict"><strong>Best Decision Factor:</strong> Complete front-end presentation freedom with auto-generated REST and GraphQL data APIs.</div>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Shopify</h4>
+                    <span class="decision-paradigm">Cloud SaaS E-Commerce</span>
+                    <p><strong>Ideal For:</strong> Direct-to-Consumer (DTC) retailers, commercial brands, and high-volume merchant storefronts where turnkey reliability, PCI compliance, and payments are paramount.</p>
+                    <div class="decision-verdict"><strong>Best Decision Factor:</strong> Zero infrastructure maintenance, 99.99% uptime during peak holiday traffic, and frictionless checkout.</div>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Ghost</h4>
+                    <span class="decision-paradigm">Modern Jamstack Publishing</span>
+                    <p><strong>Ideal For:</strong> Professional journalists, independent creators, technical blogs, and premium paid subscription newsletters.</p>
+                    <div class="decision-verdict"><strong>Best Decision Factor:</strong> Blazing Node.js performance, native paid memberships/Stripe billing, and distraction-free writing.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Deep Architecture Detail Modal -->
+    <div id="cms-detail-modal" class="cms-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-detail-title" style="display: none;">
+        <div class="cms-modal-container">
+            <button type="button" id="close-detail-modal-btn" class="modal-close-btn" aria-label="Close details modal">&times;</button>
+            <div id="cms-detail-modal-body">
+                <!-- Injected dynamically via openDetailModal() in cms.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Raw JSON Viewer Modal -->
+    <div id="json-viewer-modal" class="cms-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-json-title" style="display: none;">
+        <div class="cms-modal-container json-modal-container">
+            <div class="modal-header-strip">
+                <h3 id="modal-json-title">&lt;/&gt; External Dataset: <code>cms_data.json</code></h3>
+                <div class="modal-header-actions">
+                    <button type="button" class="btn-primary" id="copy-json-btn">Copy JSON</button>
+                    <button type="button" class="modal-close-btn" id="close-json-modal-btn" aria-label="Close JSON viewer">&times;</button>
+                </div>
+            </div>
+            <p class="modal-note">This data is loaded asynchronously via the browser's <code>fetch('cms_data.json')</code> API to dynamically generate the comparative table.</p>
+            <pre class="json-code-block"><code id="json-viewer-code"></code></pre>
+        </div>
+    </div>
+
+    <footer>
+        <p>Created by Dakota Freed for COP4813 Web Systems</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="mobile.js"></script>
+    <script src="cms.js"></script>
+</body>
+</html>
