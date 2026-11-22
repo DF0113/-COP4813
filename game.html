@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assignment 13: Educational Math Game (Pyramath) by Dakota Freed for COP4813 Web Systems.">
+    <meta name="author" content="Dakota Freed">
+    <title>Assignment 13: Pyramath Educational Game | Dakota Freed</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Assignment 13: Educational Math Game (Pyramath)</h1>
+        <p>COP4813 Web Systems</p>
+    </header>
+
+    <nav aria-label="Main menu" id="main-nav">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+            <span class="menu-icon" aria-hidden="true">&#9776;</span>
+            <span class="menu-text">Menu</span>
+        </button>
+        <ul id="nav-menu" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="assignments.html">My Assignments</a></li>
+            <li><a href="assignment1.html">Assignment 1</a></li>
+            <li><a href="form.html">Assignment 3 Form</a></li>
+            <li><a href="calculator.html">Assignment 4 Calculator</a></li>
+            <li><a href="spirograph.html">Assignment 5 Canvas</a></li>
+            <li><a href="json.html">Assignment 6 JSON</a></li>
+            <li><a href="cards.html">Assignment 7 Drag &amp; Drop</a></li>
+            <li><a href="animation.html">Assignment 9 Animation</a></li>
+            <li><a href="assignment10.html">Assignment 10 Mobile</a></li>
+            <li><a href="advisor.html">Assignment 11 Advisor</a></li>
+            <li><a href="cms.html">Assignment 12 CMS Review</a></li>
+            <li><a href="game.html" class="active">Assignment 13 Game</a></li>
+            <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Game Intro & Header Bar -->
+        <section class="game-intro-section">
+            <h2>Pyramath: The Arithmetic Pyramid Builder</h2>
+            <p>
+                <strong>Pyramath</strong> is an engaging educational math game designed to strengthen mental calculation fluency across fundamental arithmetic operations: <strong>Addition</strong>, <strong>Subtraction</strong>, <strong>Multiplication</strong>, and <strong>Division</strong>.
+                The player begins with a 5-card foundation row and must construct an upward 15-card pyramid brick by brick. A card can be placed into any upper slot if its value matches the result of applying an arithmetic operation to the two supporting cards directly beneath it.
+            </p>
+            <div class="game-intro-actions">
+                <button type="button" class="btn-primary" id="btn-view-rules">
+                    &#128214; How to Play &amp; Rules
+                </button>
+                <button type="button" class="btn-secondary" id="btn-view-design">
+                    &#128203; Game Design Document &amp; Discussion
+                </button>
+                <button type="button" class="btn-secondary" id="mute-toggle-btn" aria-label="Toggle game audio">
+                    &#128266; Sound: On
+                </button>
+            </div>
+        </section>
+
+        <!-- Player Performance Measurement Dashboard -->
+        <section class="game-dashboard-section" aria-label="Player Performance Dashboard">
+            <div class="dashboard-metrics-grid">
+                <div class="metric-card metric-score">
+                    <span class="metric-label">Score</span>
+                    <span class="metric-value" id="stat-score-value">0</span>
+                </div>
+                <div class="metric-card metric-timer">
+                    <span class="metric-label">Elapsed Time</span>
+                    <span class="metric-value" id="stat-timer-value">00:00</span>
+                </div>
+                <div class="metric-card metric-accuracy">
+                    <span class="metric-label">Accuracy</span>
+                    <span class="metric-value" id="stat-accuracy-value">100%</span>
+                </div>
+                <div class="metric-card metric-progress">
+                    <span class="metric-label">Pyramid Progress</span>
+                    <span class="metric-value" id="stat-progress-value">0 / 10</span>
+                </div>
+                <div class="metric-card metric-combo">
+                    <span class="metric-label">Combo Multiplier</span>
+                    <span class="metric-value" id="stat-combo-value">1x</span>
+                </div>
+            </div>
+
+            <!-- Operations Mastery Counter -->
+            <div class="operations-mastery-strip">
+                <span class="ops-title">Operations Mastery:</span>
+                <span class="op-badge op-add">Addition (+): <strong id="op-count-add">0</strong></span>
+                <span class="op-badge op-sub">Subtraction (−): <strong id="op-count-sub">0</strong></span>
+                <span class="op-badge op-mul">Multiplication (×): <strong id="op-count-mul">0</strong></span>
+                <span class="op-badge op-div">Division (÷): <strong id="op-count-div">0</strong></span>
+            </div>
+        </section>
+
+        <!-- Game Controls Toolbar -->
+        <section class="game-toolbar-section">
+            <div class="toolbar-left">
+                <label for="game-mode-select" class="toolbar-label">Difficulty / Mode:</label>
+                <select id="game-mode-select" class="game-mode-dropdown">
+                    <option value="standard">Standard Pyramath (+, −, ×, ÷)</option>
+                    <option value="novice">Novice Mode (Addition &amp; Subtraction Only)</option>
+                    <option value="speedrun">Speed Run (3-Minute Timed Challenge)</option>
+                </select>
+            </div>
+            <div class="toolbar-right">
+                <button type="button" class="btn-primary" id="btn-new-game">&#10227; New Game</button>
+                <button type="button" class="btn-secondary" id="btn-hint" title="Get a hint (costs 50 pts)">&#128161; Hint (-50 pts)</button>
+                <button type="button" class="btn-secondary" id="btn-undo" title="Undo previous move">&#8630; Undo</button>
+            </div>
+        </section>
+
+        <!-- Interactive Game Arena -->
+        <section class="game-arena-section">
+            <!-- Real-Time Equation Assistant -->
+            <div class="equation-preview-wrapper" id="equation-preview-box" aria-live="polite">
+                <div class="preview-placeholder">
+                    Hover over or select an unlocked pyramid slot to inspect its candidate mathematical equations.
+                </div>
+            </div>
+
+            <!-- Pyramid Board -->
+            <div class="pyramid-board-wrapper">
+                <div id="game-notifications" class="game-notifications-overlay" aria-live="polite"></div>
+                <div id="pyramid-board" class="pyramid-board">
+                    <!-- 15 slots generated dynamically via game.js -->
+                </div>
+            </div>
+
+            <!-- Player's Card Staging Zone: Draw Pile, Hand & Discard -->
+            <div class="player-staging-zone">
+                <!-- Draw / Recycle Deck -->
+                <div class="pile-container draw-pile-box">
+                    <span class="pile-title">Draw Pile</span>
+                    <button type="button" id="draw-pile-btn" class="draw-pile-card" title="Click to draw a card or cycle your hand">
+                        <span class="deck-symbol">&#9650;</span>
+                        <span id="draw-pile-count" class="deck-count">41 Cards</span>
+                    </button>
+                    <span class="pile-hint">Click to Cycle / Draw</span>
+                </div>
+
+                <!-- Active Hand Cards -->
+                <div class="hand-container">
+                    <div class="hand-title-bar">
+                        <span class="hand-title">Player Hand (Drag or Click to Select)</span>
+                        <span class="hand-keyboard-hint">Keyboard: Keys [1] - [4]</span>
+                    </div>
+                    <div id="hand-cards-container" class="hand-cards-row">
+                        <!-- 4 hand cards generated dynamically via game.js -->
+                    </div>
+                </div>
+
+                <!-- Discard Pile -->
+                <div class="pile-container discard-pile-box">
+                    <span class="pile-title">Discard Pile</span>
+                    <div id="discard-pile-top" class="discard-pile-card">
+                        <span class="empty-pile-label">Empty</span>
+                    </div>
+                    <span class="pile-hint">Recycled when empty</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- High Score Leaderboard -->
+        <section class="game-leaderboard-section">
+            <div class="leaderboard-header">
+                <h3>Top Pyramid Architects (Local High Scores)</h3>
+                <button type="button" class="btn-secondary" id="btn-clear-leaderboard" style="padding: 4px 10px; font-size: 0.78rem;">
+                    Clear Records
+                </button>
+            </div>
+            <div class="leaderboard-table-wrapper">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Accuracy</th>
+                            <th scope="col">Time</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-tbody">
+                        <!-- Populated dynamically from localStorage -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Educational Rationale & Game Design Overview -->
+        <section class="game-explanation-section">
+            <h3>Educational Philosophy &amp; Game Architecture</h3>
+            <div class="explanation-grid">
+                <div class="explanation-card">
+                    <h4>Pedagogical Value &amp; Mental Math</h4>
+                    <p>
+                        Unlike rote memorization flashcards, Pyramath fosters active strategic problem-solving. Students must evaluate multiple branches of arithmetic simultaneously (e.g. testing addition, subtraction, multiplication, and division possibilities across adjacent base cards) to find matching values in their hand, accelerating mental math automaticity.
+                    </p>
+                </div>
+                <div class="explanation-card">
+                    <h4>Single-Digit Modular Arithmetic Rule</h4>
+                    <p>
+                        When an arithmetic operation produces a double-digit result (such as $7 + 8 = 15$ or $6 \times 7 = 42$), the game uses the single digit in the <strong>ones place</strong> ($5$ and $2$ respectively). This modular constraint ($X \pmod{10}$) keeps cards restricted to digits $0$ through $9$ and challenges students to recognize ones-digit patterns in arithmetic tables.
+                    </p>
+                </div>
+                <div class="explanation-card">
+                    <h4>Performance Evaluation System</h4>
+                    <p>
+                        Player performance is quantified through a multi-factor scoring formula: base points earned per pyramid elevation row, bonuses for complex operations (multiplication and division), combo multipliers for consecutive accurate placements, accuracy rate percentages, and elapsed time tracking.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- How to Play / Rules Modal -->
+    <div id="rules-modal" class="game-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-rules-title" style="display: none;">
+        <div class="game-modal-container">
+            <button type="button" id="btn-close-rules" class="modal-close-btn" aria-label="Close rules dialog">&times;</button>
+            <h2 id="modal-rules-title" class="modal-heading">&#128214; How to Play Pyramath</h2>
+            
+            <div class="rules-content">
+                <h3>1. The Objective</h3>
+                <p>Complete the 15-card pyramid by placing 10 cards above the 5 foundation cards at the base row. The summit card at Row 5 crowns the pyramid!</p>
+
+                <h3>2. Placement &amp; Arithmetic Rules</h3>
+                <p>A card from your hand can be placed into an empty unlocked slot if its value matches <strong>any</strong> of the 4 basic arithmetic operations applied to the two adjacent supporting cards underneath:</p>
+                <ul class="rules-list">
+                    <li><strong>Addition (+):</strong> Add the two numbers. If the sum is $\ge 10$, take the ones-place digit. <br><em>Example:</em> $7 + 8 = 15 \rightarrow \mathbf{5}$; $4 + 2 = \mathbf{6}$.</li>
+                    <li><strong>Subtraction (−):</strong> Subtract the smaller number from the larger number ($|A - B|$). <br><em>Example:</em> $9 - 4 = \mathbf{5}$; $3 - 8 = \mathbf{5}$; $6 - 6 = \mathbf{0}$.</li>
+                    <li><strong>Multiplication (×):</strong> Multiply the two numbers. If the product is $\ge 10$, take the ones-place digit. <br><em>Example:</em> $6 \times 7 = 42 \rightarrow \mathbf{2}$; $4 \times 2 = \mathbf{8}$.</li>
+                    <li><strong>Division (÷):</strong> Divide the larger number by the smaller number if evenly divisible without remainder. <br><em>Example:</em> $8 \div 2 = \mathbf{4}$; $9 \div 3 = \mathbf{3}$; $0 \div 5 = \mathbf{0}$.</li>
+                </ul>
+
+                <h3>3. Controls: Drag &amp; Drop or Tap to Place</h3>
+                <p>You can either <strong>drag</strong> a card from your hand directly onto an eligible pyramid slot, or <strong>click/tap</strong> a card in your hand to select it, then tap an unlocked slot on the board. On desktop, keys <strong>1 through 4</strong> select cards from your hand.</p>
+
+                <h3>4. Cycling Cards &amp; Hints</h3>
+                <p>If none of your hand cards can be played, select a card and click the <strong>Draw Pile</strong> to discard it and draw a fresh replacement. Need assistance? The <strong>Hint</strong> button highlights a valid play on the board.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Design Document & Bulletin Board Feedback Modal -->
+    <div id="design-modal" class="game-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-design-title" style="display: none;">
+        <div class="game-modal-container design-modal-container">
+            <button type="button" id="btn-close-design" class="modal-close-btn" aria-label="Close design dialog">&times;</button>
+            <h2 id="modal-design-title" class="modal-heading">&#128203; Game Design Document &amp; Feedback Proposal</h2>
+            
+            <div class="design-doc-body">
+                <div class="doc-section">
+                    <h3>1. Concept &amp; Target Audience</h3>
+                    <p><strong>Title:</strong> Pyramath: Mathematical Pyramid Quest</p>
+                    <p><strong>Target Learners:</strong> Elementary to middle school students (Grades 3–8) developing mental arithmetic automaticity, as well as secondary/college students sharpening rapid numerical problem-solving.</p>
+                    <p><strong>Pedagogical Rationale:</strong> Rather than repetitive drills, Pyramath challenges students to evaluate multiple inverse operations simultaneously. A single pair of supporting cards (e.g., 6 and 2) offers up to four valid outcomes ($8, 4, 2, 3$). This encourages strategic scanning and number-sense fluency.</p>
+                </div>
+
+                <div class="doc-section">
+                    <h3>2. Game Mechanics &amp; Physics Simulation</h3>
+                    <p><strong>Spatial Hierarchy:</strong> Modeled as an inverted tree / triangular graph where node $(r, c)$ requires children $(r-1, c)$ and $(r-1, c+1)$. Visual locks prevent impossible floating card placements.</p>
+                    <p><strong>Dual Interaction Model:</strong> Native HTML5 Drag-and-Drop for desktop mouse interaction, coupled with mobile-first Click/Tap selection to ensure 100% responsive touchscreen playability on smartphones and tablets.</p>
+                </div>
+
+                <div class="doc-section">
+                    <h3>3. Performance Measurement Framework</h3>
+                    <p>Student performance is quantified across four interdependent axes:</p>
+                    <ul>
+                        <li><strong>Raw Score:</strong> Weighted points awarded exponentially by row height (Row 2: 100, Row 3: 200, Row 4: 400, Row 5: 1000, Summit Bonus: 1500).</li>
+                        <li><strong>Cognitive Mastery Bonus:</strong> Multiplication (+50 pts) and Division (+75 pts) plays earn higher weight than basic addition/subtraction.</li>
+                        <li><strong>Accuracy Metric:</strong> Real-time percentage of valid placements vs. invalid attempts ($Moves_{valid} / Attempts_{total} \times 100\%$).</li>
+                        <li><strong>Combo Multipliers:</strong> Rewards consecutive accurate moves without errors or hints ($1\times, 1.5\times, 2\times$).</li>
+                    </ul>
+                </div>
+
+                <div class="doc-section">
+                    <h3>4. Class Discussion &amp; Bulletin Board Prompts</h3>
+                    <p>The following questions are posed to classmates and instructors for feedback on gameplay, difficulty curves, and user experience:</p>
+                    <ol class="feedback-questions-list">
+                        <li><strong>Difficulty Curve:</strong> Does the transition from base Row 1 to Summit Row 5 feel rewarding, or should earlier rows provide more hand slots?</li>
+                        <li><strong>Single-Digit Modulo Rule:</strong> Is the ones-place rule ($7 + 8 = 15 \rightarrow 5$) clearly explained by the interactive equation preview box?</li>
+                        <li><strong>Mobile Ergonomics:</strong> How does the tap-to-select interaction feel compared to drag-and-drop on touchscreens?</li>
+                        <li><strong>Scoring Balance:</strong> Does awarding higher bonuses for multiplication and division motivate players to attempt harder arithmetic?</li>
+                        <li><strong>Future Expansions:</strong> Would competitive two-player multiplayer (racing to build opposite sides of a shared pyramid) enhance engagement?</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory / Summit Completion Modal -->
+    <div id="victory-modal" class="game-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-victory-title" style="display: none;">
+        <div class="game-modal-container victory-modal-container">
+            <button type="button" id="btn-close-victory" class="modal-close-btn" aria-label="Close victory dialog">&times;</button>
+            <div class="victory-icon">&#127942;</div>
+            <h2 id="modal-victory-title" class="victory-title">Pyramid Complete!</h2>
+            <p class="victory-subtitle">Congratulations! You have successfully built the entire 15-card mathematical pyramid!</p>
+            
+            <div class="victory-rank-badge" id="victory-rank-title">Grand Pyramath Master</div>
+            <div class="victory-stars" id="victory-stars-display">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+
+            <div class="victory-stats-grid">
+                <div class="vstat-box">
+                    <span class="vstat-label">Final Score</span>
+                    <span class="vstat-value" id="victory-final-score">0</span>
+                </div>
+                <div class="vstat-box">
+                    <span class="vstat-label">Elapsed Time</span>
+                    <span class="vstat-value" id="victory-final-time">00:00</span>
+                </div>
+                <div class="vstat-box">
+                    <span class="vstat-label">Accuracy Rate</span>
+                    <span class="vstat-value" id="victory-final-accuracy">100%</span>
+                </div>
+            </div>
+
+            <div class="victory-actions">
+                <button type="button" class="btn-primary" id="btn-play-again">&#10227; Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Created by Dakota Freed for COP4813 Web Systems</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="mobile.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
