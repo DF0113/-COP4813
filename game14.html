@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Assignment 14: Pyramath Expanded Edition with selectable 5-7 card bases and Missing Pieces Puzzle mode by Dakota Freed for COP4813 Web Systems.">
+    <meta name="author" content="Dakota Freed">
+    <title>Assignment 14: Pyramath Expanded Edition | Dakota Freed</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Assignment 14: Pyramath Expanded Edition</h1>
+        <p>COP4813 Web Systems</p>
+    </header>
+
+    <nav aria-label="Main menu" id="main-nav">
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+            <span class="menu-icon" aria-hidden="true">&#9776;</span>
+            <span class="menu-text">Menu</span>
+        </button>
+        <ul id="nav-menu" class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="assignments.html">My Assignments</a></li>
+            <li><a href="assignment1.html">Assignment 1</a></li>
+            <li><a href="form.html">Assignment 3 Form</a></li>
+            <li><a href="calculator.html">Assignment 4 Calculator</a></li>
+            <li><a href="spirograph.html">Assignment 5 Canvas</a></li>
+            <li><a href="json.html">Assignment 6 JSON</a></li>
+            <li><a href="cards.html">Assignment 7 Drag &amp; Drop</a></li>
+            <li><a href="animation.html">Assignment 9 Animation</a></li>
+            <li><a href="assignment10.html">Assignment 10 Mobile</a></li>
+            <li><a href="advisor.html">Assignment 11 Advisor</a></li>
+            <li><a href="cms.html">Assignment 12 CMS Review</a></li>
+            <li><a href="game.html">Assignment 13 Game</a></li>
+            <li><a href="game14.html" class="active">Assignment 14 Game</a></li>
+            <li><a href="https://www.w3schools.com/" target="_blank" rel="noopener">W3Schools</a></li>
+        </ul>
+    </nav>
+
+    <main class="game14-main">
+        <!-- Game Intro & Header Bar -->
+        <section class="game-intro-section">
+            <h2>Pyramath Expanded: Custom Pyramids &amp; Missing Pieces Puzzle</h2>
+            <p>
+                Building upon the Assignment 13 prototype, <strong>Pyramath Expanded Edition</strong> introduces variable pyramid sizes (choose a <strong>5, 6, or 7-card base</strong> for 15, 21, or 28 total cards) along with a brand-new <strong>Missing Pieces Puzzle</strong> mode. In Missing Pieces Puzzle, a complete arithmetic pyramid is pre-built with select cards removed—every missing card sits in your hand, challenging you to deduce where each digit belongs using both the cards below and the parent cards above.
+            </p>
+            <div class="game-intro-actions">
+                <button type="button" class="btn-primary" id="btn-view-rules">
+                    &#128214; How to Play &amp; Rules
+                </button>
+                <button type="button" class="btn-secondary" id="mute-toggle-btn" aria-label="Toggle game audio">
+                    &#128266; Sound: On
+                </button>
+            </div>
+        </section>
+
+        <!-- Version & Base Size Selector Panel -->
+        <section class="game14-config-section" aria-label="Game Configuration">
+            <div class="config-group">
+                <span class="config-label">1. Choose Game Version:</span>
+                <div class="config-pill-group" role="group" aria-label="Game Version">
+                    <button type="button" class="config-pill-btn version-pill-btn active" data-version="classic" aria-pressed="true">
+                        &#129521; Classic Pyramid Builder
+                    </button>
+                    <button type="button" class="config-pill-btn version-pill-btn" data-version="missing" aria-pressed="false">
+                        &#129513; Missing Pieces Puzzle
+                    </button>
+                </div>
+            </div>
+
+            <div class="config-group">
+                <span class="config-label">2. Base Size (Pyramid Scale):</span>
+                <div class="config-pill-group" role="group" aria-label="Pyramid Base Size">
+                    <button type="button" class="config-pill-btn base-size-btn active" data-base-size="5" aria-pressed="true">
+                        5 Base (15 Cards)
+                    </button>
+                    <button type="button" class="config-pill-btn base-size-btn" data-base-size="6" aria-pressed="false">
+                        6 Base (21 Cards)
+                    </button>
+                    <button type="button" class="config-pill-btn base-size-btn" data-base-size="7" aria-pressed="false">
+                        7 Base (28 Cards)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Player Performance Measurement Dashboard -->
+        <section class="game-dashboard-section" aria-label="Player Performance Dashboard">
+            <div class="dashboard-metrics-grid">
+                <div class="metric-card metric-score">
+                    <span class="metric-label">Score</span>
+                    <span class="metric-value" id="stat-score-value">0</span>
+                </div>
+                <div class="metric-card metric-timer">
+                    <span class="metric-label" id="stat-timer-label">Elapsed Time</span>
+                    <span class="metric-value" id="stat-timer-value">00:00</span>
+                </div>
+                <div class="metric-card metric-accuracy">
+                    <span class="metric-label">Accuracy</span>
+                    <span class="metric-value" id="stat-accuracy-value">100%</span>
+                </div>
+                <div class="metric-card metric-progress">
+                    <span class="metric-label">Cards Placed</span>
+                    <span class="metric-value" id="stat-progress-value">0 / 10</span>
+                </div>
+                <div class="metric-card metric-combo">
+                    <span class="metric-label">Combo Multiplier</span>
+                    <span class="metric-value" id="stat-combo-value">1x</span>
+                </div>
+            </div>
+
+            <!-- Operations Mastery Counter -->
+            <div class="operations-mastery-strip">
+                <span class="ops-title">Operations Mastery:</span>
+                <span class="op-badge op-add">Addition (+): <strong id="op-count-add">0</strong></span>
+                <span class="op-badge op-sub">Subtraction (−): <strong id="op-count-sub">0</strong></span>
+                <span class="op-badge op-mul">Multiplication (×): <strong id="op-count-mul">0</strong></span>
+                <span class="op-badge op-div">Division (÷): <strong id="op-count-div">0</strong></span>
+            </div>
+        </section>
+
+        <!-- Game Controls Toolbar -->
+        <section class="game-toolbar-section">
+            <div class="toolbar-left">
+                <label for="game-version-select" class="toolbar-label">Version:</label>
+                <select id="game-version-select" class="game-mode-dropdown">
+                    <option value="classic">Classic Pyramid Builder</option>
+                    <option value="missing">Missing Pieces Puzzle</option>
+                </select>
+
+                <label for="game-mode-select" class="toolbar-label">Operations / Mode:</label>
+                <select id="game-mode-select" class="game-mode-dropdown">
+                    <option value="standard">Standard (+, −, ×, ÷)</option>
+                    <option value="novice">Novice (+ &amp; − Only)</option>
+                    <option value="speedrun">Speed Run (Timed)</option>
+                </select>
+            </div>
+            <div class="toolbar-right">
+                <button type="button" class="btn-primary" id="btn-new-game">&#10227; New Game</button>
+                <button type="button" class="btn-secondary" id="btn-hint" title="Get a hint (costs 50 pts)">&#128161; Hint (-50 pts)</button>
+                <button type="button" class="btn-secondary" id="btn-undo" title="Undo previous move">&#8630; Undo</button>
+            </div>
+        </section>
+
+        <!-- Interactive Game Arena -->
+        <section class="game-arena-section">
+            <!-- Missing Pieces Puzzle Mode Info Banner -->
+            <div id="puzzle-mode-banner" class="puzzle-mode-banner" style="display: none;">
+                <strong>&#129513; Missing Pieces Puzzle Active:</strong> Every missing card is in your hand below! Place them into the <strong>?</strong> slots so all touching triangles work mathematically. <em>Tip: Click any card you placed (blue border) to return it to your hand.</em>
+            </div>
+
+            <!-- Real-Time Equation & Deduction Assistant -->
+            <div class="equation-preview-wrapper" id="equation-preview-box" aria-live="polite">
+                <div class="preview-placeholder">
+                    Hover over or select an unlocked pyramid slot to inspect its candidate mathematical equations.
+                </div>
+            </div>
+
+            <!-- Pyramid Board -->
+            <div class="pyramid-board-wrapper">
+                <div id="game-notifications" class="game-notifications-overlay" aria-live="polite"></div>
+                <div id="pyramid-board" class="pyramid-board base-5">
+                    <!-- Pyramid rows generated dynamically via game14.js -->
+                </div>
+            </div>
+
+            <!-- Player's Card Staging Zone -->
+            <div class="player-staging-zone">
+                <!-- Draw / Recycle Deck (Classic Mode) -->
+                <div class="pile-container draw-pile-box" id="draw-pile-box">
+                    <span class="pile-title">Draw Pile</span>
+                    <button type="button" id="draw-pile-btn" class="draw-pile-card" title="Click to draw a card or cycle your hand">
+                        <span class="deck-symbol">&#9650;</span>
+                        <span id="draw-pile-count" class="deck-count">49 Cards</span>
+                    </button>
+                    <span class="pile-hint">Click to Cycle / Draw</span>
+                </div>
+
+                <!-- Active Hand Cards -->
+                <div class="hand-container">
+                    <div class="hand-title-bar">
+                        <span class="hand-title" id="hand-title-text">Player Hand (Drag or Click to Select)</span>
+                        <span class="hand-keyboard-hint" id="hand-keyboard-hint">Keyboard: Keys [1] - [4]</span>
+                    </div>
+                    <div id="hand-cards-container" class="hand-cards-row">
+                        <!-- Hand cards generated dynamically via game14.js -->
+                    </div>
+                </div>
+
+                <!-- Discard Pile (Classic Mode) -->
+                <div class="pile-container discard-pile-box" id="discard-pile-box">
+                    <span class="pile-title">Discard Pile</span>
+                    <div id="discard-pile-top" class="discard-pile-card">
+                        <span class="empty-pile-label">Empty</span>
+                    </div>
+                    <span class="pile-hint">Recycled when empty</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- High Score Leaderboard -->
+        <section class="game-leaderboard-section">
+            <div class="leaderboard-header">
+                <h3>Assignment 14 Leaderboard (Local High Scores)</h3>
+                <button type="button" class="btn-secondary" id="btn-clear-leaderboard" style="padding: 4px 10px; font-size: 0.78rem;">
+                    Clear Records
+                </button>
+            </div>
+            <div class="leaderboard-table-wrapper">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Rank</th>
+                            <th scope="col">Version &amp; Size</th>
+                            <th scope="col">Score</th>
+                            <th scope="col">Accuracy</th>
+                            <th scope="col">Time</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-tbody">
+                        <!-- Populated dynamically from localStorage -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Version 2 Enhancements Breakdown -->
+        <section class="game-explanation-section">
+            <h3>What's New in Assignment 14</h3>
+            <div class="explanation-grid">
+                <div class="explanation-card">
+                    <h4>Scalable 5–7 Card Pyramid Sizes</h4>
+                    <p>
+                        Players can customize puzzle length and complexity by selecting a <strong>5-card base</strong> (15 total cards), <strong>6-card base</strong> (21 total cards), or <strong>7-card base</strong> (28 total cards). The board grid, card sizing, and deck capacity dynamically scale to fit any screen.
+                    </p>
+                </div>
+                <div class="explanation-card">
+                    <h4>Missing Pieces Puzzle Mode</h4>
+                    <p>
+                        Instead of building blindly from the bottom up, the pyramid starts pre-populated with holes scattered across rows. All removed digits sit directly in your hand, and you must use multi-directional arithmetic clues (from cards below and parents above) to restore every missing slot.
+                    </p>
+                </div>
+                <div class="explanation-card">
+                    <h4>Bidirectional Constraint Engine</h4>
+                    <p>
+                        Every placement checks not only the two supporting cards underneath, but also any existing parent and sibling cards above the slot. Player-placed cards in Puzzle mode can be clicked anytime to pull them back into your hand if you want to rearrange your solution.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- How to Play / Rules Modal -->
+    <div id="rules-modal" class="game-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-rules-title" style="display: none;">
+        <div class="game-modal-container">
+            <button type="button" id="btn-close-rules" class="modal-close-btn" aria-label="Close rules dialog">&times;</button>
+            <h2 id="modal-rules-title" class="modal-heading">&#128214; How to Play Pyramath Expanded</h2>
+
+            <div class="rules-content">
+                <h3>1. Choosing Pyramid Size (5, 6, or 7 Base Cards)</h3>
+                <p>Use the base size selector buttons to switch between a 5-card base (15 cards), 6-card base (21 cards), or 7-card base (28 cards). Larger pyramids award larger completion bonuses!</p>
+
+                <h3>2. Two Ways to Play</h3>
+                <ul class="rules-list">
+                    <li><strong>Classic Pyramid Builder:</strong> Start with the foundation row filled and a 4-card hand. Build upward row by row using the Draw Pile to cycle cards when needed.</li>
+                    <li><strong>Missing Pieces Puzzle:</strong> A complete pyramid is generated with missing <strong>?</strong> slots, and all missing cards are placed into your hand. Fit every card in your hand into the empty spots so all touching triangles satisfy the math rules!</li>
+                </ul>
+
+                <h3>3. Arithmetic Rules (Ones-Place Digit)</h3>
+                <ul class="rules-list">
+                    <li><strong>Addition (+):</strong> $(A + B) \pmod{10}$ — e.g., $7 + 8 = 15 \rightarrow \mathbf{5}$.</li>
+                    <li><strong>Subtraction (−):</strong> $|A - B|$ — e.g., $9 - 4 = \mathbf{5}$.</li>
+                    <li><strong>Multiplication (×):</strong> $(A \times B) \pmod{10}$ — e.g., $6 \times 7 = 42 \rightarrow \mathbf{2}$.</li>
+                    <li><strong>Division (÷):</strong> Larger $\div$ smaller when evenly divisible — e.g., $8 \div 2 = \mathbf{4}$.</li>
+                </ul>
+
+                <h3>4. Rearranging in Missing Pieces Mode</h3>
+                <p>If a card you placed in Missing Pieces Puzzle blocks a later slot, simply <strong>click the placed card</strong> (outlined in blue) or click <strong>Undo</strong> to bring it back to your hand.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Victory Modal -->
+    <div id="victory-modal" class="game-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-victory-title" style="display: none;">
+        <div class="game-modal-container victory-modal-container">
+            <button type="button" id="btn-close-victory" class="modal-close-btn" aria-label="Close victory dialog">&times;</button>
+            <div class="victory-icon">&#127942;</div>
+            <h2 id="modal-victory-title" class="victory-title">Pyramid Complete!</h2>
+            <p class="victory-subtitle" id="victory-subtitle-text">Congratulations! You completed the pyramid!</p>
+
+            <div class="victory-rank-badge" id="victory-rank-title">Grand Pyramath Master</div>
+            <div class="victory-stars" id="victory-stars-display">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+
+            <div class="victory-stats-grid">
+                <div class="vstat-box">
+                    <span class="vstat-label">Final Score</span>
+                    <span class="vstat-value" id="victory-final-score">0</span>
+                </div>
+                <div class="vstat-box">
+                    <span class="vstat-label">Elapsed Time</span>
+                    <span class="vstat-value" id="victory-final-time">00:00</span>
+                </div>
+                <div class="vstat-box">
+                    <span class="vstat-label">Accuracy Rate</span>
+                    <span class="vstat-value" id="victory-final-accuracy">100%</span>
+                </div>
+            </div>
+
+            <div class="victory-actions">
+                <button type="button" class="btn-primary" id="btn-play-again">&#10227; Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Created by Dakota Freed for COP4813 Web Systems</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="mobile.js"></script>
+    <script src="game14.js"></script>
+</body>
+</html>

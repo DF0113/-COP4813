@@ -4630,3 +4630,223 @@ input[type="range"]::-moz-range-thumb {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* ==========================================================================
+   ASSIGNMENT 14: PYRAMATH EXPANDED EDITION (5-7 BASE & MISSING PIECES PUZZLE)
+   ========================================================================== */
+
+main.game14-main {
+    max-width: 960px;
+}
+
+.game14-config-section {
+    background-color: #ffffff;
+    padding: 18px 24px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.config-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.config-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.config-pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.config-pill-btn {
+    background-color: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 40px;
+}
+
+.config-pill-btn:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+    color: #0f172a;
+}
+
+.config-pill-btn.active {
+    background-color: #173f5f;
+    color: #ffffff;
+    border-color: #173f5f;
+    box-shadow: 0 2px 6px rgba(23, 63, 95, 0.3);
+}
+
+.puzzle-mode-banner {
+    background-color: #fef3c7;
+    color: #78350f;
+    border: 2px solid #f59e0b;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+}
+
+/* Missing Pieces Puzzle Slot & Player-Placed Card States */
+.slot-missing-target {
+    border: 2px dashed #fbbf24 !important;
+    background-color: rgba(251, 191, 36, 0.16) !important;
+}
+
+.slot-missing-target:hover,
+.slot-missing-target:focus {
+    background-color: rgba(251, 191, 36, 0.3) !important;
+    border-color: #fde68a !important;
+}
+
+.missing-qmark {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #fde68a;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.card-puzzle-placed {
+    border: 2px solid #38bdf8 !important;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55) !important;
+    cursor: pointer;
+}
+
+.slot-player-placed:hover .card-puzzle-placed {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(56, 189, 248, 0.75) !important;
+}
+
+.hand-cards-row.puzzle-hand-grid {
+    flex-wrap: wrap;
+    max-width: 100%;
+    justify-content: center;
+}
+
+.hand-empty-msg {
+    color: #a7f3d0;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 16px 24px;
+    border: 1px dashed #34d399;
+    border-radius: 6px;
+}
+
+.formula-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Scaling for 6-Base & 7-Base Pyramids on Desktop */
+.pyramid-board.base-6 .pyramid-slot,
+.pyramid-board.base-6 .pyramid-card {
+    width: 66px;
+    height: 94px;
+}
+
+.pyramid-board.base-6 .card-digit-center {
+    font-size: 1.95rem;
+}
+
+.pyramid-board.base-6 .pyramid-slots-group {
+    gap: 11px;
+}
+
+.pyramid-board.base-6 .pyramid-row-label {
+    left: -96px;
+}
+
+.pyramid-board.base-7 .pyramid-slot,
+.pyramid-board.base-7 .pyramid-card {
+    width: 60px;
+    height: 86px;
+    padding: 4px;
+}
+
+.pyramid-board.base-7 .card-digit-center {
+    font-size: 1.75rem;
+}
+
+.pyramid-board.base-7 .pyramid-slots-group {
+    gap: 9px;
+}
+
+.pyramid-board.base-7 .pyramid-row-label {
+    left: -92px;
+    font-size: 0.7rem;
+}
+
+@media (max-width: 900px) {
+    .pyramid-board.base-6 .pyramid-row-label,
+    .pyramid-board.base-7 .pyramid-row-label {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .game14-config-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pyramid-board.base-6 .pyramid-slot,
+    .pyramid-board.base-6 .pyramid-card {
+        width: 50px;
+        height: 74px;
+        padding: 3px;
+    }
+
+    .pyramid-board.base-6 .card-digit-center {
+        font-size: 1.5rem;
+    }
+
+    .pyramid-board.base-6 .pyramid-slots-group {
+        gap: 6px;
+    }
+
+    .pyramid-board.base-7 .pyramid-slot,
+    .pyramid-board.base-7 .pyramid-card {
+        width: 42px;
+        height: 62px;
+        padding: 3px;
+    }
+
+    .pyramid-board.base-7 .card-digit-center {
+        font-size: 1.3rem;
+    }
+
+    .pyramid-board.base-7 .card-digit-corner {
+        font-size: 0.65rem;
+    }
+
+    .pyramid-board.base-7 .pyramid-slots-group {
+        gap: 4px;
+    }
+
+    .missing-qmark {
+        font-size: 1.35rem;
+    }
+}
